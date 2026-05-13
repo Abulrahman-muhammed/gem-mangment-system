@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
+use Carbon\Carbon;
 class subscription extends Model
 {
     protected $fillable = [
@@ -25,5 +25,24 @@ class subscription extends Model
     public function offer()
     {
         return $this->belongsTo(Offer::class);
+    }
+
+    public static function paidAmount($filter = null)
+    {
+        $query = self::query();
+    
+        match ($filter) {
+            'day' => $query->whereDate('created_at', today()),
+            'week' => $query->whereBetween('created_at', [
+                now()->startOfWeek(),
+                now()->endOfWeek(),
+            ]),
+            'month' => $query->whereMonth('created_at', now()->month)
+                            ->whereYear('created_at', now()->year),
+            'year' => $query->whereYear('created_at', now()->year),
+            default => null,
+        };
+    
+        return $query->sum('amount_paid');
     }
 }
