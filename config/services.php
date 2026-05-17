@@ -34,5 +34,8 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+    'wasender' => [
+    'url' => env('WASENDER_URL'),
+    'api_key' => env('WASENDER_API_KEY'),
+],
 ];

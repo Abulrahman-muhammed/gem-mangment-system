@@ -66,10 +66,10 @@ class ExpiringSubscriptionsWidget extends TableWidget
 
                 TextColumn::make('days_left')
                     ->label('Days Left')
-
                     ->getStateUsing(fn ($record) =>
                     now()->startOfDay()->diffInDays($record->end_date->startOfDay()
-                    )                    )
+                    )   
+                    )
 
                     ->badge()
 
